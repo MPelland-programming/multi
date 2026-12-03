@@ -40,7 +40,8 @@ csl: files/bib/apa.csl
 toc-title: "Table des matières"
 website:
   title: "Analyse multidimensionnelle appliquée"
-  site-url: "https://lbelzile.github.io/multi"
+  site-url: "https://MPelland-programming.github.io/multi"
+  repo-url: "https://github.com/MPelland-programming/multi"
   page-navigation: true
   description: "Formation de base en traitement de données multidimensionnelles. Compréhension intuitive, interprétation et utilisation de plusieurs techniques statistiques à l'aide de logiciels appropriés."
   navbar:
@@ -148,7 +149,8 @@ website:
              file: exercices/06-solution.qmd
   page-footer:
     left: |
-      Contenu {{< fa brands creative-commons >}} {{< var course.copyright_year >}} par [{{< var instructor.name_no_title >}}]({{< var instructor.url >}}); canevas du site par [Dr. Andrew Heiss](https://www.andrewheiss.com/) sous [licence MIT](https://mit-license.org/) <br>
+      Contenu adapté {{< var course.copyright_year2 >}} par {{< var instructor.name_no_title >}} <br>
+      Contenu principal {{< fa brands creative-commons >}} {{< var course.copyright_year >}} par [{{< var creator.name_no_title >}}]({{< var creator.url >}}); canevas du site par [Dr. Andrew Heiss](https://www.andrewheiss.com/) sous [licence MIT](https://mit-license.org/) <br>
       Tout le contenu du site (hors notes) est distribué sous licence {{< fa brands creative-commons >}}
       {{< fa brands creative-commons-by >}} {{< fa brands creative-commons-nc >}}
       [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
