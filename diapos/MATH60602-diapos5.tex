@@ -1,0 +1,1260 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+
+\usecolortheme[]{Flip}
+\usefonttheme{serif} % use mainfont rather than sansfont for slide text
+\useinnertheme[]{Flip}
+\useoutertheme[]{Flip}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{VisbyCF-Medium}
+  \setsansfont[]{Latin Modern Sans}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{anyfontsize}
+\usepackage{multirow}
+\usepackage{tabu}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\renewcommand{\boldsymbol}[1]{\symbfit{#1}}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Régression logistique},
+  pdfauthor={Léo Belzile},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{\texorpdfstring{Régression logistique}{Régression logistique}}
+\subtitle{\texorpdfstring{Analyse multidimensionnelle
+appliquée}{Analyse multidimensionnelle appliquée}}
+\author{Léo Belzile}
+\date{}
+\institute{HEC Montréal}
+
+\begin{document}
+\frame{\titlepage}
+
+
+\begin{frame}{Régression logistique}
+\protect\phantomsection\label{ruxe9gression-logistique}
+Expliquer le comportement de la \textbf{moyenne} d'une variable binaire
+\(Y\in\{0,1\}\) en utilisant un modèle de régression avec \(p\)
+variables explicatives \(\mathrm{X}_1, \ldots, \mathrm{X}_p\).
+
+\[\underset{\text{moyenne théorique}}{\mathsf{E}(Y=1 \mid \mathbf{X})} = \underset{\text{probabilité de succès}}{\Pr(Y=1 \mid \mathbf{X})}=p\]
+
+Par convention, les zéros représentent des échecs et les uns des succès
+(même si \(Y=1\) signifie mourir).
+\end{frame}
+
+\begin{frame}{Variables réponses binaires}
+\protect\phantomsection\label{variables-ruxe9ponses-binaires}
+Si la variable réponse \(Y\) vaut soit \(0\), soit \(1\), on peut
+postuler une loi Bernoulli pour \(Y\), soit \begin{align*}
+\Pr(Y=y) = p^y (1-p)^{1-y}, \quad y=0, 1.
+\end{align*}
+
+Il en découle que \(\mathsf{E}(Y)=p\) et \(\mathsf{Va}(Y)=p(1-p)\).
+
+La variabilité est complètement déterminée par la moyenne.
+\end{frame}
+
+\begin{frame}{Exemples de questions de recherches}
+\protect\phantomsection\label{exemples-de-questions-de-recherches}
+Questions comprenant une variable réponse binaire:
+
+\begin{itemize}
+\tightlist
+\item
+  est-ce qu'un client potentiel a répondu favorablement à une offre
+  promotionnelle?
+\item
+  est-ce qu'un client est satisfait du service après-vente?
+\item
+  est-ce qu'une firme va faire faillite au cours des trois prochaines
+  années?
+\item
+  est-ce qu'un participant à une étude réussit une tâche?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Pourquoi pas une régression linéaire?}
+\protect\phantomsection\label{pourquoi-pas-une-ruxe9gression-linuxe9aire}
+Les modèles linéaires ne sont pas adéquats pour les variables binaires.
+
+\begin{itemize}
+\tightlist
+\item
+  Sans contrainte, on peut obtenir des probabilités négatives ou
+  supérieures à 1!
+\item
+  Les données binaires ne respectent pas le postulat d'égalité des
+  variances
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Plus la probabilité de succès est près de 0.5, plus la variabilité
+    est élevée.
+  \item
+    Cette hétérogénéité invalide les résultats des tests d'hypothèse
+    pour les coefficients.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Modèle linéaire vs logistique}
+\protect\phantomsection\label{moduxe8le-linuxe9aire-vs-logistique}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{MATH60602-diapos5_files/figure-beamer/unnamed-chunk-1-1.pdf}
+\end{frame}
+
+\begin{frame}{Prédicteur linéaire}
+\protect\phantomsection\label{pruxe9dicteur-linuxe9aire}
+On considère une fonction pour la moyenne
+\(\mathsf{E}(Y_i \mid \mathbf{X}_i)\) en fonction des variables
+explicatives.
+
+Dans une régression linéaire, le prédicteur linéaire
+
+\[\eta = \beta_0 + \beta_1 \mathrm{X}_1 + \cdots + \beta_p \mathrm{X}_p\]
+représente la moyenne de la variable réponse.
+
+Or, la probabilité doit être dans \([0,1]\), et
+\(\eta \in \mathbb{R} = (-\infty, \infty)\).
+\end{frame}
+
+\begin{frame}{Fonction de liaison}
+\protect\phantomsection\label{fonction-de-liaison}
+On peut appliquer une transformation au \textbf{prédicteur linéaire}
+\[\eta = \beta_0 + \beta_1 \mathrm{X}_1 + \cdots + \beta_p \mathrm{X}_p\]
+pour que la prédiction soit entre zéro et un.
+
+On considère la \textbf{fonction sigmoïde} (expit), \begin{align*}
+ p &= \textrm{expit}(\eta) = \frac{\exp(\eta)}{1+\exp(\eta)}
+= \frac{1}{1+\exp(-\eta)}.
+\end{align*}
+\end{frame}
+
+\begin{frame}{Courbe sigmoïde}
+\protect\phantomsection\label{courbe-sigmouxefde}
+\begin{center}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{MATH60602-diapos5_files/figure-beamer/unnamed-chunk-2-1.pdf}
+\end{center}
+\end{frame}
+
+\begin{frame}{Fonction de répartition logistique}
+\protect\phantomsection\label{fonction-de-ruxe9partition-logistique}
+On voit que \(p\) est une \textbf{fonction nonlinéaire croissante} de
+\(\eta=\beta_0 + \cdots + \beta_p \mathrm{X}_{p}\).
+
+\begin{itemize}
+\tightlist
+\item
+  Si \(\beta_j\) est positif et \(\mathrm{X}_{j}\) augmente,
+  \(\Pr(Y=1)\) augmente aussi.\\
+\item
+  Si \(\beta_j\) est négatif et \(\mathrm{X}_{j}\) augmente,
+  \(\Pr(Y=1)\) diminue.
+\item
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Rappel exponentiels et logarithme}
+\protect\phantomsection\label{rappel-exponentiels-et-logarithme}
+Quelques propriétés de la fonction exponentielle:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\exp(0) = 1\)
+\item
+  \(\exp(a + b) = \exp(a)\exp(b)\)
+\item
+  \(\exp(ab)= \exp(a)^b\)
+\end{itemize}
+
+Quelques propriétés de la fonction logarithmique
+
+\begin{itemize}
+\tightlist
+\item
+  \(\ln(1)=0\),
+\item
+  \(\ln(\exp(x))=x\) (fonction inverse)
+\item
+  \(\ln(ab) = \ln(a) + \ln(b)\)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cote}
+\protect\phantomsection\label{cote}
+Si on applique la transformation inverse, on obtient
+
+\[\ln\left(\frac{p}{1-p} \right) = \eta = \beta_0 + \beta_1 \mathrm{X}_1 + \cdots + \beta_p \mathrm{X}_p.\]
+
+ou, en prenant l'exponentielle de chaque côté,
+
+\[ 
+\mathsf{cote} = \frac{p}{1-p} = \exp(\beta_0)\cdots\exp(\beta_p \mathrm{X}_p)
+\]
+
+\textbf{Modèle multiplicatif} pour la cote.
+\end{frame}
+
+\begin{frame}{Cote et probabilité}
+\protect\phantomsection\label{cote-et-probabilituxe9}
+La cote est utilisée dans les paris sportifs \begin{align*}
+ \mathsf{cote}(p) = \frac{p}{1-p} = \frac{\Pr(Y=1 \mid \mathbf{X})}{\Pr(Y=0 \mid \mathbf{X})}.
+\end{align*}
+
+\begin{table}
+
+\caption{\label{tbl-cotes}Cote et probabilité de succès}
+
+\centering{
+
+\begin{tabular}{lccccccccc}
+\toprule
+\(p\) & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6 & 0.7 & 0.8 & 0.9\\
+\midrule
+cote & \(\frac{1}{9}\) & \(\frac{1}{4}\) & \(\frac{3}{7}\) & \(\frac{2}{3}\) & \(1\) & \(\frac{3}{2}\) & \(\frac{7}{3}\) & \(4\) & \(9\)\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+\end{frame}
+
+\begin{frame}{Interprétation de l'ordonnée à l'origine en termes de
+cote}
+\protect\phantomsection\label{interpruxe9tation-de-lordonnuxe9e-uxe0-lorigine-en-termes-de-cote}
+Si \(\mathrm{X}_1=\cdots = \mathrm{X}_p=0\), il est clair que
+\begin{align*}
+\mathrm{cote}(Y\mid \mathbf{X}=\boldsymbol{0}_p) = \exp(\beta_0)
+\end{align*} et \begin{align*}
+\Pr\left(Y=1\mid  \mathbf{X}=\boldsymbol{0}_p\right) = \frac{\exp({\beta_0})}{1+\exp({\beta_0})}
+\end{align*} représente la probabilité que \(Y=1\) quand
+\(\mathbf{X}=\boldsymbol{0}_p\).
+
+Comme pour la régression linéaire,
+\(\mathrm{X}_1=\cdots =\mathrm{X}_p=0\) peut être impossible; dans ce
+cas, \(\beta_0\) ne s'interprète pas.
+\end{frame}
+
+\begin{frame}{Interprétation en terme de rapport de cote}
+\protect\phantomsection\label{interpruxe9tation-en-terme-de-rapport-de-cote}
+Dans le modèle logistique,le \textbf{rapport de cotes} quand
+\(\mathrm{X}_k=x_k+1\) versus \(\mathrm{X}_k=x_k\) quand
+\(\mathrm{X}_j=x_j\) \((j=1, \ldots, p, j \neq k)\) est
+
+\begin{align*}
+\MoveEqLeft\frac{\mathrm{cote}(Y \mid  \mathrm{X}_k=x_k+1, \mathrm{X}_j=x_j, j\neq k)}{\mathrm{cote}(Y \mid \mathrm{X}_k=x_k, \mathrm{X}_j=x_j, j \neq k)}\\&=\frac{\exp\left(\beta_0+ \sum_{j=1}^p\beta_j x_j + \beta_k \right)}{\exp\left(\beta_0+ \sum_{j=1}^p\beta_j x_j \right)}\\
+&= \exp(\beta_k).
+\end{align*}
+\end{frame}
+
+\begin{frame}{Explication}
+\protect\phantomsection\label{explication}
+Quand \(\mathrm{X}_k\) augmente d'une unité \emph{et que la valeur de
+toutes les autres covariables est constante}, la cote de \(Y\) est
+multipliée par \(\exp(\beta_k)\).
+
+\begin{itemize}
+\tightlist
+\item
+  La cote augmente si \(\exp(\beta_k) >1\), c'est-à-dire si
+  \(\beta_k>0\).
+\item
+  La cote diminue si \(\exp(\beta_k) < 1\), c'est-à-dire si
+  \(\beta_k<0\).
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Format de vente}
+\protect\phantomsection\label{format-de-vente}
+\small
+
+Une étude de \href{doi:10.1287/mksc.2022.1364}{Duke et Amir (2023)} dans
+\emph{Marketing Science} considère l'utilisation d'un format de vente -
+\texttt{intégré} (choisir directement d'acheter et la quantité en une
+seule étape, versus - \texttt{séquentiel}, le standard actuel
+(séquentiel), qui revient à choisir d'acheter (oui ou non), puis
+sélectionner la quantité.
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/DukeAmir.png}
+\end{center}
+
+\normalsize
+\end{frame}
+
+\begin{frame}[fragile]{Base de données \texttt{formatvente}}
+\protect\phantomsection\label{base-de-donnuxe9es-formatvente}
+Les données de l'expérience 3 contiennent 399 observations des variables
+suivantes
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{format}: variable expérimental, soit \texttt{intégré} ou
+  \texttt{séquentiel}
+\item
+  \texttt{achat}: variable binaire, \(1\) pour achat
+\item
+  \texttt{quantite}: quantité en cas d'achat (\(0\), \(1\) ou \(2\))
+\item
+  \texttt{marque}: nom de la première marque (pour un item vs deux),
+  soit \texttt{for\ your\ beauty} ou \texttt{beauty\ care},
+  contrebalancé
+\item
+  \texttt{genre}: genre, \texttt{masculin} ou \texttt{féminin} (4
+  valeurs manquantes)
+\item
+  \texttt{age}: âge du répondant
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Données expérimentales}
+\protect\phantomsection\label{donnuxe9es-expuxe9rimentales}
+Comme les participants sont assignés de manière aléatoire à chaque
+sous-groupe de \texttt{format}, seule cette variable et l'ordre de la
+\texttt{marque} peuvent avoir une incidence.
+
+Les variables sociodémographiques \texttt{genre} et \texttt{age} sont
+uniquement collectées pour vérifier la représentativité de l'échantillon
+et la généralisabilité des conclusions.
+\end{frame}
+
+\begin{frame}[fragile]{Ajustement du modèle}
+\protect\phantomsection\label{ajustement-du-moduxe8le}
+La fonction \texttt{glm} dans \textbf{R} ajuste un modèle linéaire
+généralisé (par défaut, linéaire avec \texttt{family\ =\ gaussian}).
+
+\begin{itemize}
+\tightlist
+\item
+  L'argument \texttt{family=binomial(link="logit")} permet de spécifier
+  que l'on ajuste un modèle logistique.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\FunctionTok{data}\NormalTok{(formatvente, }\AttributeTok{package =} \StringTok{"hecmulti"}\NormalTok{)}
+\CommentTok{\# Données de l\textquotesingle{}expérience 3 de Duke et Amir (2023)}
+\NormalTok{modele1 }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(}\AttributeTok{formula =}\NormalTok{ achat }\SpecialCharTok{\textasciitilde{}}\NormalTok{ format,}
+            \AttributeTok{family =} \FunctionTok{binomial}\NormalTok{(}\AttributeTok{link =} \StringTok{"logit"}\NormalTok{),}
+            \AttributeTok{data =}\NormalTok{ formatvente)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\FunctionTok{summary}\NormalTok{(modele1)}
+\end{Highlighting}
+\end{Shaded}
+
+On obtient un tableau résumé avec les coefficients (\texttt{summary})
+\end{frame}
+
+\begin{frame}{Interprétation des coefficients}
+\protect\phantomsection\label{interpruxe9tation-des-coefficients}
+Si on a plusieurs variables explicatives, les coefficients sont
+interprétés en modifiant une variable à la fois.
+
+On compare deux profils identiques, sauf pour la variable en question
+
+\begin{itemize}
+\tightlist
+\item
+  toute chose étant égale par ailleurs
+\item
+  \emph{ceteris paribus}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Interprétation avec données de format de vente}
+\protect\phantomsection\label{interpruxe9tation-avec-donnuxe9es-de-format-de-vente}
+La variable catégorielle
+\[\mathrm{X}_1 = \mathsf{I}_{\text{format = séquentiel}}= \begin{cases} 1, & \text{format = séquentiel} \\ 0, & \text{format = intégré (réf.)}\end{cases}\]
+
+Le modèle ajusté en terme de cote est \begin{align*}
+ \frac{\Pr(Y=1 \mid \mathrm{X}_1=1)}{\Pr(Y=0 \mid \mathrm{X}_1=x_1)} = \exp(1.053)\exp(-0.449).
+\end{align*}
+
+\small
+
+\begin{itemize}
+\tightlist
+\item
+  Lorsque qu'on passe d'un format intégré à un format séquentiel, la
+  cote est multipliée par \(\exp(-0.449) = 0.638.\) C'est une diminution
+  de la cote de \(36.2\)\%. La probabilité d'achat est plus faible pour
+  le format séquentiel que le format intégré.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Vraisemblance et estimation du modèle}
+\protect\phantomsection\label{vraisemblance-et-estimation-du-moduxe8le}
+Pour un modèle probabiliste donné, on peut calculer la « probabilité »
+d'avoir obtenu les données de l'échantillon.
+
+Si on traite cette « probabilité » comme une fonction des paramètres, on
+l'appelle \textbf{vraisemblance}.
+
+L'estimateur du \textbf{maximum de vraisemblance} est la valeur du
+vecteur de paramètres qui maximise la fonction de vraisemblance. Ce sont
+les valeurs qui rendent les données les plus plausibles.
+\end{frame}
+
+\begin{frame}{Vraisemblance d'une observation}
+\protect\phantomsection\label{vraisemblance-dune-observation}
+La vraisemblance d'une observation \(Y_i \in \{0,1\}\) (loi
+Bernoulli/binomiale) est
+
+\begin{align*}
+L(\boldsymbol{\beta}; y_i) = p_i^{y_i}(1-p_i)^{1-y_i} = \begin{cases} 
+p_i & y_i = 1 (\text{succès})\\
+1-p_i & y_i = 0 (\text{échec}) 
+\end{cases}
+\end{align*} et où
+\[p_i = \mathrm{expit}(\eta_i) = \frac{\mathrm{exp}(\beta_0 + \beta_1 \mathrm{X}_{i1} + \cdots + \beta_p\mathrm{X}_{ip})}{1+\mathrm{exp}(\beta_0 + \beta_1 \mathrm{X}_{i1} + \cdots + \beta_p\mathrm{X}_{ip})}.\]
+\end{frame}
+
+\begin{frame}{Probabilité conjointe d'événements binaires}
+\protect\phantomsection\label{probabilituxe9-conjointe-duxe9vuxe9nements-binaires}
+\begin{itemize}
+\tightlist
+\item
+  Si les observations sont indépendantes, la probabilité conjointe
+  d'avoir un résultat donné est le produit des probabilités pour chaque
+  observation.
+\item
+  Il n'y a pas de solution explicite pour
+  \(\widehat{\beta}_0, \ldots, \widehat{\beta}_p\) dans le cas de la
+  régression logistique: il faut maximiser la vraisemblance.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Log vraisemblance}
+\protect\phantomsection\label{log-vraisemblance}
+\begin{itemize}
+\tightlist
+\item
+  Pour des raisons de stabilité numérique, on maximise le logarithme
+  naturel \(\ell(\boldsymbol{\beta}) = \ln L(\boldsymbol{\beta})\) de la
+  log vraisemblance conjointe de l'échantillon (transformation monotone
+  croissante).
+\item
+  La log vraisemblance est simplement la somme des contributions
+  individuelles.
+\item
+  On utilise la log vraisemblance \(\ell\) comme mesure d'ajustement et
+  pour construire des tests d'hypothèse.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Prédiction des probabilités de succès}
+\protect\phantomsection\label{pruxe9diction-des-probabilituxe9s-de-succuxe8s}
+Des estimés des coefficients \(\widehat{\beta}\) découlent une
+estimation de \(\Pr(Y=1)\) pour les valeurs
+\(\mathrm{X}_1=x_1, \ldots, \mathrm{X}_p=x_p\) d'un individu donné,
+\begin{align*}
+ \widehat{p} = \textrm{expit}(\widehat{\beta}_0 + \cdots + \widehat{\beta}_px_p).
+\end{align*}
+
+Un modèle avec uniquement l'ordonnée à l'origine retournera
+\(\widehat{p}\), la proportion empirique de succès. Comme pour la
+régression linéaire, c'est la moyenne des observations.
+\end{frame}
+
+\begin{frame}[fragile]{Test du rapport de vraisemblance}
+\protect\phantomsection\label{test-du-rapport-de-vraisemblance}
+\begin{columns}[T]
+\begin{column}{0.6\linewidth}
+Pour les modèles ajustés par maximum de vraisemblance.
+
+Comparaison de modèles \textbf{emboîtés}
+
+\begin{itemize}
+\tightlist
+\item
+  Modèle complet (sous l'alternative) avec \(p\) variables explicatives
+\item
+  Modèle restreint (sous l'hypothèse nulle) sur lequel on impose
+  \(k\leq p\) restrictions.
+\item
+  Par exemple, retirer une variable catégorielle à \(K\) niveaux revient
+  à enlever \(k=K-1\) coefficients.
+\end{itemize}
+\end{column}
+
+\begin{column}{0.4\linewidth}
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/poupeesrusses.jpg}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Exemple}
+\protect\phantomsection\label{exemple}
+Comparons un modèle avec et sans marque.
+
+Variable catégorielle à deux niveaux (un coefficient associé).
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{modele2 }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(}\AttributeTok{formula =}\NormalTok{ achat }\SpecialCharTok{\textasciitilde{}}\NormalTok{ format,}
+            \AttributeTok{family =} \FunctionTok{binomial}\NormalTok{(}\AttributeTok{link =} \StringTok{"logit"}\NormalTok{),}
+            \AttributeTok{data =}\NormalTok{ formatvente)}
+\end{Highlighting}
+\end{Shaded}
+
+On teste l'hypothèse nulle \(\mathscr{H}_0: \beta_{2} = 0,\) où
+\(\mathsf{X}_2 = \mathsf{I}_{\mathrm{marque}=\text{for your beauty}}\).
+L'hypothèse alternative est que le coefficient est non-nul.
+\end{frame}
+
+\begin{frame}{Rapport de vraisemblance}
+\protect\phantomsection\label{rapport-de-vraisemblance}
+Le test est basé sur la statistique \begin{align*}
+ D = -2\{\ell(\widehat{\boldsymbol{\beta}}_0)-\ell(\widehat{\boldsymbol{\beta}})\}.
+\end{align*}
+
+Cette différence \(D\), lorsque l'hypothèse \(\mathscr{H}_0\) est vraie,
+suit approximativement une loi khi-deux \(\chi^2_k\).
+
+Si la valeur \(p\) est inférieure au seuil de signification, typiquement
+\(\alpha = 0.05\), on rejette l'hypothèse nulle.
+\end{frame}
+
+\begin{frame}[fragile]{Exemple de test}
+\protect\phantomsection\label{exemple-de-test}
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\CommentTok{\# modèle 1 (alternative), modèle 2 (H0)}
+\FunctionTok{anova}\NormalTok{(modele2, modele1, }\AttributeTok{test =} \StringTok{"LR"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Analysis of Deviance Table
+
+Model 1: achat ~ format
+Model 2: achat ~ format + marque
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)
+1       397     487.07                     
+2       396     486.22  1  0.85229   0.3559
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\DocumentationTok{\#\# Deviance = {-}2*log vraisemblance}
+\NormalTok{rvrais }\OtherTok{\textless{}{-}}\NormalTok{ modele2}\SpecialCharTok{$}\NormalTok{deviance }\SpecialCharTok{{-}}\NormalTok{ modele1}\SpecialCharTok{$}\NormalTok{deviance}
+\FunctionTok{pchisq}\NormalTok{(rvrais, }\AttributeTok{df =} \DecValTok{1}\NormalTok{, }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{) }\CommentTok{\# valeur{-}p}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.3559062
+\end{verbatim}
+
+\normalsize
+
+On conclut que la variable explicative \(\mathrm{X}_2\) (ordre de la
+marque) n'est pas statistiquement significative.
+\end{frame}
+
+\begin{frame}[fragile]{Tester la significativité des variables}
+\protect\phantomsection\label{tester-la-significativituxe9-des-variables}
+Si un paramètre n'est pas significativement différent de zéro, cela veut
+dire qu'il n'y a pas de lien significatif entre la variable et la
+réponse \emph{une fois que les autres variables} sont dans le modèle.
+
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{car}\SpecialCharTok{::}\FunctionTok{Anova}\NormalTok{(modele1, }\AttributeTok{type =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Analysis of Deviance Table (Type II tests)
+
+Response: achat
+       LR Chisq Df Pr(>Chisq)  
+format   4.2738  1     0.0387 *
+marque   0.8523  1     0.3559  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\normalsize
+\end{frame}
+
+\begin{frame}[fragile]{Intervalles de confiance pour coefficients}
+\protect\phantomsection\label{intervalles-de-confiance-pour-coefficients}
+On peut aussi considérer des intervalles de confiance pour les
+coefficients individuels.
+
+Ceux obtenus par défaut dans \textbf{R} sont appelés \emph{intervalles
+de confiance de vraisemblance profilée}.
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\FunctionTok{confint}\NormalTok{(modele1)      }\CommentTok{\# IC pour beta}
+\FunctionTok{exp}\NormalTok{(}\FunctionTok{confint}\NormalTok{(modele1)) }\CommentTok{\# IC pour exp(beta)}
+\end{Highlighting}
+\end{Shaded}
+
+Ces intervalles sont invariants aux reparamétrisation: si \([b_i, b_s]\)
+est l'intervalle de vraisemblance profilée pour \(\beta\), l'intervalle
+pour \(\exp(\beta)\) est simplement \([\exp(b_i), \exp(b_s)]\).
+\end{frame}
+
+\begin{frame}{Intervalles de confiance}
+\protect\phantomsection\label{intervalles-de-confiance}
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{MATH60602-diapos5_files/figure-beamer/fig-confint-modele2-logist-1.pdf}
+
+}
+
+\caption{\label{fig-confint-modele2-logist}Intervalles de confiance
+profilés de niveau 95\% pour les coefficients du modèle logistique
+(échelle exponentielle).}
+
+\end{figure}%
+\end{frame}
+
+\begin{frame}{Tests et intervalles de confiances}
+\protect\phantomsection\label{tests-et-intervalles-de-confiances}
+Comme \(\exp(\cdot)\) est une transformation monotone croissante,
+\[\beta>0 \quad \iff \quad \exp(\beta)>1.\]
+
+Si la valeur postulée, par exemple \(\mathscr{H}_0: \beta_j=0\) ou
+\(\exp(\beta_j)=1\), est dans l'intervalle de confiance de niveau
+\(1-\alpha\), on ne rejette pas l'hypothèse nulle.
+\end{frame}
+
+\begin{frame}{Coefficients pour données complètes}
+\protect\phantomsection\label{coefficients-pour-donnuxe9es-compluxe8tes}
+\footnotesize
+
+\begin{table}
+
+\centering{
+
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{1\linewidth}{@{\extracolsep{\fill}}lccc}
+\toprule
+variables & cote & \textbf{95\% CI} & valeur-p \\ 
+\midrule\addlinespace[2.5pt]
+{\bfseries format} &  &  & 0.039 \\ 
+    intégré & — & — &  \\ 
+    séquentiel & 0.64 & 0.41, 0.98 &  \\ 
+{\bfseries marque} &  &  & 0.4 \\ 
+    beauty care & — & — &  \\ 
+    for your beauty & 0.82 & 0.53, 1.25 &  \\ 
+ &  &  &  \\ 
+ &  &  &  \\ 
+ &  &  &  \\ 
+ &  &  &  \\ 
+ &  &  &  \\ 
+ &  &  &  \\ 
+ &  &  &  \\ 
+ &  &  &  \\ 
+ &  &  &  \\ 
+\bottomrule
+\end{tabular*}
+\begin{minipage}{\linewidth}
+\vspace{.05em}
+Abbreviations: CI = Confidence Interval, OR = Odds Ratio\\
+\end{minipage}
+
+}
+
+\caption{\label{tbl-logit1-complet}Modèle logistique avec toutes les
+variables catégorielles.}
+
+\end{table}%
+
+\normalsize
+\end{frame}
+
+\begin{frame}[fragile]{Multicolinéarité}
+\protect\phantomsection\label{multicolinuxe9arituxe9}
+Il est difficile de départager l'effet individuel d'une variable
+explicative lorsqu'elle est fortement corrélée avec d'autres.
+
+La multicollinéarité ne dépend pas de la variable réponse \(Y\), mais de
+la matrice \(\mathbf{X}\) du modèle. Ce sont donc les mêmes diagnostics
+qu'en régression linéaire (MATH 60619): considérer les facteurs
+d'inflation de la variance (\texttt{car::vif}).
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{car}\SpecialCharTok{::}\FunctionTok{vif}\NormalTok{(modele1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  format   marque 
+1.000292 1.000292 
+\end{verbatim}
+
+Pas d'inquiétude ici, coefficients faibles (inférieurs à 5)
+\end{frame}
+
+\begin{frame}{Dichotomiser des variables continues}
+\protect\phantomsection\label{dichotomiser-des-variables-continues}
+Si \(Y\) est continue et qu'on cherche à estimer
+\(\Pr(Y> c \mid \mathbf{X})\) pour une valeur \(c\) donnée, il n'est
+\textbf{pas} recommandé de dichotomiser \(Y\) via
+
+\begin{align*}
+Y^{*} = \begin{cases}
+1, & Y > c; \\
+0, & Y \leq c.
+\end{cases}
+\end{align*}
+
+et d'ajuster une régression logistique.
+
+Pourquoi? \textbf{On perd de l'information}.
+\end{frame}
+
+\begin{frame}[fragile]{Probabilité de dépassement}
+\protect\phantomsection\label{probabilituxe9-de-duxe9passement}
+On peut estimer plutôt une régression linéaire et prendre
+\[\Pr(Y > c \mid \mathbf{X}) = \Phi\left(\frac{\widehat{\mu}-c}{\widehat{\sigma}}\right),\]
+
+où
+
+\begin{itemize}
+\tightlist
+\item
+  \(\widehat{\mu}=\widehat{\beta}_0 +  \cdots + \beta_p\mathrm{X}_p\)
+  est la moyenne prédite pour le profil donné,
+\item
+  \(\widehat{\sigma}\) est l'estimation de l'écart-type
+\item
+  \(\Phi(\cdot)\) est la fonction de répartition d'une loi normale
+  standard (\texttt{pnorm} dans \textbf{R})
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Modèle linéaire et probabilité d'excès}
+\protect\phantomsection\label{moduxe8le-linuxe9aire-et-probabilituxe9-dexcuxe8s}
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{MATH60602-diapos5_files/figure-beamer/fig-density-normalcurves-1.pdf}
+
+}
+
+\caption{\label{fig-density-normalcurves}Régression linéaire simple et
+densité normale à différentes valeurs de \(x\).}
+
+\end{figure}%
+\end{frame}
+
+\begin{frame}[fragile]{Problèmes avec la régression logistique}
+\protect\phantomsection\label{probluxe8mes-avec-la-ruxe9gression-logistique}
+Il arrive que, lors de l'ajustement d'une régression logistique, on
+obtienne un message d'avertissement:
+
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{Warning messages}\SpecialCharTok{:}
+\DecValTok{1}\SpecialCharTok{:}\NormalTok{ glm.fit}\SpecialCharTok{:}\NormalTok{ algorithm did not converge }
+\DecValTok{2}\SpecialCharTok{:}\NormalTok{ glm.fit}\SpecialCharTok{:}\NormalTok{ fitted probabilities numerically }\DecValTok{0}\NormalTok{ or }\DecValTok{1}\NormalTok{ occurred }
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+\end{frame}
+
+\begin{frame}[fragile]{Quasi-séparation de variables}
+\protect\phantomsection\label{quasi-suxe9paration-de-variables}
+Le deuxième message d'erreur survient quand une combinaison linéaire de
+variables explicatives permet de prédire exactement la réponse: nos
+probabilités prédites sont \(0\) ou \(1\).
+
+\begin{itemize}
+\tightlist
+\item
+  par exemple, si on ajuste un modèle pour \texttt{achat} en fonction de
+  \texttt{quantite}.
+\end{itemize}
+
+\footnotesize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{modele\_qs }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(}
+\NormalTok{  achat }\SpecialCharTok{\textasciitilde{}}\NormalTok{ quantite, }
+  \AttributeTok{data =}\NormalTok{ formatvente, }
+  \AttributeTok{family =}\NormalTok{ binomial)}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+\end{frame}
+
+\begin{frame}{Illustration de la séparation de variables}
+\protect\phantomsection\label{illustration-de-la-suxe9paration-de-variables}
+\begin{center}
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{MATH60602-diapos5_files/figure-beamer/unnamed-chunk-17-1.pdf}
+\end{center}
+
+\footnotesize
+
+Quasi-séparation de variable: les estimations des paramètres sont
+presques infinies pour permettre une transition abrupte de la
+probabilité de succès de \(\widehat{p}=0\) à \(\widehat{p}=1\) à
+\(x=0.5\).
+
+\normalsize
+\end{frame}
+
+\begin{frame}[fragile]{Coefficients avec séparation de variable}
+\protect\phantomsection\label{coefficients-avec-suxe9paration-de-variable}
+Les valeurs élevées des coefficients et erreurs-type sont une autre
+indication de quasi-séparation de variables.
+
+Avec des variables standardisées, un coefficient \(|\beta_j| > 10\) est
+suspect.
+
+{
+
+\begin{longtable}[]{@{}lrr@{}}
+
+\caption{\label{tbl-quasisep}Modèle logistique pour \texttt{achat} en
+fonction de \texttt{quantite}.}
+
+\tabularnewline
+
+\toprule\noalign{}
+& coef. & erreur-type \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+cst & \(-25.2\) & \(16510.5\) \\
+quantite & \(49.7\) & \(20687.2\) \\
+
+\end{longtable}
+
+}
+\end{frame}
+
+\begin{frame}{Causes de la quasi-séparation de variables}
+\protect\phantomsection\label{causes-de-la-quasi-suxe9paration-de-variables}
+Typiquement, le problème survient parce que
+
+\begin{itemize}
+\tightlist
+\item
+  on a ajouté un dérivé de la variable réponse comme variable
+  explicative
+\item
+  on a un modèle surajusté, souvent une variable catégorielle pour
+  laquelle toutes les observations d'un niveau donné ont la même
+  réponse, soit \(0\) ou \(1\).
+\end{itemize}
+
+Ce n'est pas nécessairement un enjeu pour la prédiction, mais c'est
+souvent indicateur de problèmes plus importants. Les coefficients et
+interprétations ne sont plus valides\ldots{}
+\end{frame}
+
+\begin{frame}{Solutions pour la quasi séparation de variables}
+\protect\phantomsection\label{solutions-pour-la-quasi-suxe9paration-de-variables}
+\begin{enumerate}
+\tightlist
+\item
+  Regarder quelles probabilités sont presque \(0\) ou \(1\) pour
+  identifier les observations problématiques et s'assurer que
+  l'échantillon que l'on emploie est adéquat.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Par exemple, les femmes ne peuvent pas avoir un cancer de la
+    prostate, donc la probabilité prédite pour ces dernières est \(0\).
+    On pourrait simplement enlever les femmes et prédire zéro
+    manuellement.
+  \end{itemize}
+\item
+  Déterminer si une variable explicative cause du surajustement en
+  étudiant les coefficients dont la valeur absolue est très élevée.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Régression logistique pour des proportions}
+\protect\phantomsection\label{ruxe9gression-logistique-pour-des-proportions}
+\begin{itemize}
+\tightlist
+\item
+  Souvent, seules les données aggrégées sont disponibles et on a accès
+  au nombre de réussites (sur \(m\) essais).
+\item
+  On peut utiliser la loi binomiale pour le modèle logistique en
+  ajoutant le nombre d'essais au modèle.
+\item
+  L'interprétation des paramètres reste identique.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Variables réponses binaires cumulées}
+\protect\phantomsection\label{variables-ruxe9ponses-binaires-cumuluxe9es}
+Si les données représentent la somme d'événements Bernoulli
+indépendants, la loi du nombre de réussites \(Y \in \{0, \ldots, m\}\)
+sur le nombre d'essais \(m\) est binomiale avec fonction de masse
+\begin{align*}
+\Pr(Y=y) = \binom{m}{y}p^y (1-p)^{m-y}, \quad y=0, 1.
+\end{align*}
+
+La vraisemblance pour un échantillon \(\mathsf{Bin}(m, p)\) est à
+constante près la même que pour un échantillon aléatoire de \(m\)
+variables Bernoulli indépendantes.
+
+L'espérance (moyenne théorique) est \(\mathsf{E}(Y)=mp\) et la variance
+\(\mathsf{Va}(Y)=mp(1-p)\).
+\end{frame}
+
+\begin{frame}[fragile]{Formulation dans \textbf{R}}
+\protect\phantomsection\label{formulation-dans-r}
+Pour les données agrégées, on doit spécifier comme variable réponse
+(l'argument de gauche avant le \texttt{\textasciitilde{}} dans la
+formule) une matrice avec deux colonnes, contenant
+
+\begin{itemize}
+\tightlist
+\item
+  les \(y\) succès
+\item
+  les \(m-y\) échecs.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{formatvente\_agg }\OtherTok{\textless{}{-}}\NormalTok{ formatvente }\SpecialCharTok{|\textgreater{}}
+\NormalTok{  dplyr}\SpecialCharTok{::}\FunctionTok{group\_by}\NormalTok{(format) }\SpecialCharTok{|\textgreater{}}
+\NormalTok{  dplyr}\SpecialCharTok{::}\FunctionTok{summarise}\NormalTok{(}\AttributeTok{succes =} \FunctionTok{sum}\NormalTok{(achat),}
+                   \AttributeTok{echec =} \FunctionTok{sum}\NormalTok{(}\DecValTok{1}\SpecialCharTok{{-}}\NormalTok{achat))}
+\NormalTok{modele1 }\OtherTok{\textless{}{-}} \FunctionTok{glm}\NormalTok{(}
+  \FunctionTok{cbind}\NormalTok{(succes, echec) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ format, }
+  \AttributeTok{family =}\NormalTok{ binomial,}
+  \AttributeTok{data =}\NormalTok{ formatvente\_agg)}
+\FunctionTok{anova}\NormalTok{(modele1)}
+\end{Highlighting}
+\end{Shaded}
+\end{frame}
+
+\begin{frame}{Exemple: succès pour les examens de conduite}
+\protect\phantomsection\label{exemple-succuxe8s-pour-les-examens-de-conduite}
+On considère le taux de succès dans 346 centres pour examens de conduite
+pratique en Grande-Bretagne; les
+\href{https://www.gov.uk/government/statistical-data-sets/driving-test-statistics-drt}{données}
+datent de 2018.
+
+\begin{center}
+\includegraphics[width=2.92in,height=\textheight,keepaspectratio]{figures/Guardian_UK_driving.png}
+\end{center}
+\end{frame}
+
+\begin{frame}{Résumé de l'article}
+\protect\phantomsection\label{ruxe9sumuxe9-de-larticle}
+761 750 personnes on réussi l'examen pratique, pour 1 663 897 essais.
+
+\begin{itemize}
+\tightlist
+\item
+  Un
+  \href{https://www.theguardian.com/world/2019/aug/23/an-easy-ride-scottish-village-fuels-debate-driving-test-pass-rates}{article
+  du journal \emph{The Guardian}} a suggéré que le taux de réussite
+  était significativement plus élevé dans la campagne écossaise.
+\end{itemize}
+
+Puisque nous n'avons pas de classification des centres de test
+ruraux/urbains, on utilise le nombre d'examens passés comme proxy.
+
+Les autres variables explicatives sont le sexe de l'individu et la
+région en Angleterre; toutes les subdivisions d'Écosse et du Pays de
+Galles sont regroupées par royaume.
+\end{frame}
+
+\begin{frame}
+\begin{center}
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/Guardian_UK_driving2.png}
+\end{center}
+\end{frame}
+
+\begin{frame}{Récapitulatif}
+\protect\phantomsection\label{ruxe9capitulatif}
+\begin{itemize}
+\tightlist
+\item
+  Une régression logistique sert à modéliser la moyenne de
+  \textbf{variables catégorielles}, typiquement binaires.
+\item
+  C'est un cas particulier d'un modèle de régression linéaire
+  généralisée (GLM)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Récapitulatif}
+\protect\phantomsection\label{ruxe9capitulatif-1}
+Le modèle est interprétable à l'échelle de la cote
+
+\begin{itemize}
+\tightlist
+\item
+  La cote donne le rapport probabilité de réussite (1) sur probabilité
+  d'échec (0)
+\item
+  Interprétation en terme de
+
+  \begin{itemize}
+  \tightlist
+  \item
+    pourcentage d'augmentation si \(\exp(\widehat{\beta}) > 1\), avec
+    \(\exp(\widehat{\beta})-1\).
+  \item
+    pourcentage de diminution si \(\exp(\widehat{\beta}) < 1\), avec
+    \(1-\exp(\widehat{\beta})\)
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Récapitulatif}
+\protect\phantomsection\label{ruxe9capitulatif-2}
+\begin{itemize}
+\tightlist
+\item
+  L'estimation par maximum de vraisemblance permet l'usage des tests
+  d'hypothèse basés sur la déviance.
+\item
+  Si on teste un seul paramètre, on peut également effectuer le test en
+  regardant si la valeur postulée pour \(\beta\) se trouve dans
+  l'intervalle de confiance de vraisemblance profilée, qui est invariant
+  aux reparamétrisations.
+\end{itemize}
+\end{frame}
+
+
+
+
+\end{document}
