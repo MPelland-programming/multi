@@ -1,6 +1,6 @@
 # Analyse multidimensionnelle appliquée
 
-[Site web du cours Analyse multidimensionnelle appliquée](https://lbelzile.github.io/multi/), à l'adresse `https://lbelzile.github.io/multi/`
+[Site web du cours Analyse multidimensionnelle appliquée](https://mpelland-programming.github.io/multi/), à l'adresse `(https://mpelland-programming.github.io/multi/)`
 
 Ce site web est construit avec [Quarto](https://quarto.org/) et compilé avec `quarto render` (version locale). 
 Pour publier le site web, utiliser `quarto publish`.
