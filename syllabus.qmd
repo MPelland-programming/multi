@@ -33,7 +33,7 @@ library(pander)
 
 Les deux sections s'offrent à l'édifice Lise-et-Giuseppe-Racanelli sur Côte-Sainte-Catherine
 
-- Section J01: les lundis à 8h30 dans la salle [Caracas](https://www.hec.ca/campus/edifice-lise-et-giuseppe-racanelli/plan-1er-etage), secteur bleu
+- Section J01: les lundis (et un jeudi) à 8h30 dans la salle [Caracas](https://www.hec.ca/campus/edifice-lise-et-giuseppe-racanelli/plan-1er-etage), secteur bleu
 
 Selon le règlement de l'École, la présence de l'étudiant aux activités du cours est présumée. Ainsi, l'enseignant n'est pas tenu de fournir de l'aide ou d'adapter le cours ou son évaluation en raison d'une absence.
 
@@ -83,11 +83,14 @@ Les notes de cours [en ligne](https://lbelzile.github.io/math60602) font office 
 
 Votre note finale sera basée sur les évaluations suivantes
 
-- Examen intra (30%), le samedi 24 octobre à 9h00.
-- Examen final (40%), le jeudi 10 décembre à 18h30
-- Devoirs (30%): il y a deux devoirs équipondérés (15% chacun). 
+- Examen intra (30%), le lundi 8 mars à 8h30.
+- Examen final (40%), le jeudi 29 avril à 18h30
+- Devoirs (25%): il y a deux devoirs équipondérés (12,5% chacun) 
+- Quiz (5%), le 22 mars à 8h30, porle sur devoir 1. 
 
 Les devoirs seront à réaliser en équipe de deux à quatre personnes. 
+
+Le quiz est effectué en classe, de manière individuelle, en début de cours.
 
 L'utilisation des outils d'IA générative est permise uniquement à des fins de révision orthographique lors des évaluations. Vous n'êtes pas autorisés à l'utiliser pour la rédaction du rapport. En cas de doute, vous serez amenés à expliquer oralement votre code ou votre rapport.
 
@@ -125,7 +128,7 @@ J'assignerai 0% pour un devoir non remis ou visiblement bâclé.
 
 -->
 
-Tout travail remis hors délai sera pénalisé de 10% par jour de retard.
+Tout travail remis hors délai sera pénalisé de 10% par jour de retard (maximum 4 jours).
 
 La note obtenue lors des travaux d’équipe contribuera à la note globale seulement si la note combinée des évaluations individuelles est supérieure à 50%. Autrement, la note finale de l’étudiant(e) est calculée au pro rata des évaluations individuelles.
 
@@ -136,7 +139,8 @@ Vous pouvez trouver une description des évaluations sur la page [évaluations](
 ```{r assignments-grades, include=FALSE}
 assignments <- tibble::tribble(
   ~Note,  ~Evaluation,
-  30 , "Devoirs (2 × 15 pts)",
+  25 , "Devoirs (2 × 12,5 pts)",
+  5, "Quiz sur devoir 1 (5 pts)",
   30     , "Examen intra (30 pts)",
   40     , "Examen final (40 pts)",
 )
