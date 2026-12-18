@@ -128,7 +128,7 @@ J'assignerai 0% pour un devoir non remis ou visiblement bâclé.
 
 -->
 
-Tout travail remis hors délai sera pénalisé de 10% par jour de retard (maximum 4 jours).
+Tout travail remis hors délai sera pénalisé de 10% par jour de retard. Aucun travail ne sera accepté après 4 jours de retard.
 
 La note obtenue lors des travaux d’équipe contribuera à la note globale seulement si la note combinée des évaluations individuelles est supérieure à 50%. Autrement, la note finale de l’étudiant(e) est calculée au pro rata des évaluations individuelles.
 
